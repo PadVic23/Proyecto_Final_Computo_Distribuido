@@ -1,0 +1,62 @@
+syntax = "proto3";
+
+package todo;
+
+option go_package = "github.com/PadVic23/todo-grpc/proto;proto";
+
+service TaskService {
+  rpc ListTasks(ListTasksRequest) returns (ListTasksResponse);
+  rpc AddTask(AddTaskRequest) returns (AddTaskResponse);
+}
+
+service UserService {
+  rpc GetUser(GetUserRequest) returns (GetUserResponse);
+}
+
+service AnalyticsService {
+  rpc GetStats(GetStatsRequest) returns (GetStatsResponse);
+}
+
+message Task {
+  int32 id = 1;
+  string title = 2;
+  bool done = 3;
+  string owner = 4;
+}
+
+message User {
+  string id = 1;
+  string name = 2;
+}
+
+message Stats {
+  int32 total_tasks = 1;
+  int32 completed_tasks = 2;
+}
+
+message ListTasksRequest {}
+message ListTasksResponse {
+  repeated Task tasks = 1;
+}
+
+message AddTaskRequest {
+  string title = 1;
+  string owner = 2;
+}
+
+message AddTaskResponse {
+  Task task = 1;
+}
+
+message GetUserRequest {
+  string id = 1;
+}
+
+message GetUserResponse {
+  User user = 1;
+}
+
+message GetStatsRequest {}
+message GetStatsResponse {
+  Stats stats = 1;
+}
